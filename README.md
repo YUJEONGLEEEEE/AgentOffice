@@ -66,7 +66,7 @@ AgentOffice is built to show *what kind of work* is happening, never the work it
 
 - macOS 26 for the Mac app, iOS 26 for the iPhone app
 - [Claude Code](https://docs.claude.com/en/docs/claude-code/overview)
-- To build from source: Xcode 26 and an Apple Developer account for iCloud sync
+- An iCloud account, signed in on both devices, to use the iPhone app
 
 ## Getting started
 
@@ -80,7 +80,7 @@ AgentOffice is built to show *what kind of work* is happening, never the work it
    /plugin install agentoffice@agentoffice
    ```
    Then run `/reload-plugins`, or start a new session. The events folder is created with the first event.
-2. **Download the Mac app.** Get `AgentOffice-<version>.dmg` from the [latest release](https://github.com/YUJEONGLEEEEE/AgentOffice/releases/latest), open it and drag AgentOffice to Applications. It is signed with Developer ID and notarized by Apple.
+2. **Get the Mac app.** AgentOffice for Mac and iPhone is in App Store review. The link will be here once it is out.
 3. **Choose the AgentOffice folder.** On first launch a setup guide walks you through it. Pick `~/Library/Application Support/AgentOffice`. You can open the guide again from **Help > AgentOffice Setup Guide**.
 
 To update the plugin, run `/plugin` and open **Installed**. To remove it, run `claude plugin uninstall agentoffice@agentoffice`. The event files stay in the events folder until you delete them.
@@ -99,6 +99,7 @@ The app source code is private. This repository holds the Claude Code plugin, th
 - [x] A live office preview in the setup guides, without Claude Code
 - [x] Answer permission questions from the Mac and the iPhone, with notifications
 - [ ] Mac and iPhone apps on the App Store, in one listing
+- [ ] Support for more coding agents, starting with Codex
 
 ## License
 
