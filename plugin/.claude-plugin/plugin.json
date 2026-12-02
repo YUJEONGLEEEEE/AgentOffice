@@ -1,0 +1,16 @@
+{
+  "name": "agentoffice",
+  "version": "1.1.1",
+  "description": "Shows your Claude Code sessions in the AgentOffice Mac app, and lets you allow or deny permission questions from the app. The event log keeps only the event, tool name, subagent type, project folder name and time.",
+  "author": {
+    "name": "Yujeong Lee"
+  },
+  "homepage": "https://github.com/YUJEONGLEEEEE/AgentOffice",
+  "repository": "https://github.com/YUJEONGLEEEEE/AgentOffice",
+  "license": "MIT",
+  "keywords": [
+    "hooks",
+    "visualization",
+    "macos"
+  ]
+}
