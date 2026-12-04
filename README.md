@@ -1,5 +1,6 @@
 # AgentOffice
 
+[![App Store](https://img.shields.io/badge/App_Store-AgentOffice-0D96F6?logo=apple)](https://apps.apple.com/app/id6831552997)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **See your Claude Code sessions at work, as a pixel-art office on your Mac and iPhone.**
@@ -80,7 +81,7 @@ AgentOffice is built to show *what kind of work* is happening, never the work it
    /plugin install agentoffice@agentoffice
    ```
    Then run `/reload-plugins`, or start a new session. The events folder is created with the first event.
-2. **Get the Mac app.** AgentOffice for Mac and iPhone is in App Store review. The link will be here once it is out.
+2. **Get the app.** [AgentOffice on the App Store](https://apps.apple.com/app/id6831552997). The iPhone app is out now. The Mac app is in review and will come to the same page, one free purchase for both.
 3. **Choose the AgentOffice folder.** On first launch a setup guide walks you through it. Pick `~/Library/Application Support/AgentOffice`. You can open the guide again from **Help > AgentOffice Setup Guide**.
 
 To update the plugin, run `/plugin` and open **Installed**. To remove it, run `claude plugin uninstall agentoffice@agentoffice`. The event files stay in the events folder until you delete them.
@@ -98,7 +99,8 @@ The app source code is private. This repository holds the Claude Code plugin, th
 - [x] A setup guide in the Mac app
 - [x] A live office preview in the setup guides, without Claude Code
 - [x] Answer permission questions from the Mac and the iPhone, with notifications
-- [ ] Mac and iPhone apps on the App Store, in one listing
+- [x] iPhone app on the App Store
+- [ ] Mac app on the App Store, in the same listing (in review)
 - [ ] Support for more coding agents, starting with Codex
 
 ## License
