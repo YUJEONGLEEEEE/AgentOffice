@@ -2,7 +2,8 @@
 #
 # AgentOffice event hook
 #
-# Claude Code runs this script on hook events and passes the event as JSON on stdin.
+# Claude Code and Codex run this script on hook events and pass the event as JSON on stdin.
+# The first argument names the app that ran it ("claude" or "codex"); without it, Claude Code is assumed.
 # The script appends a minimal summary of each event to a per-session JSON Lines file,
 # which the AgentOffice Mac app reads to animate the office.
 #
@@ -11,12 +12,18 @@
 # plus the folder's volume and file numbers, so the app can follow a rename or notice a deletion
 # without knowing where the folder is.
 #
-# Safety: the script must never interrupt Claude Code, so every failure path exits 0.
+# Safety: the script must never interrupt the coding agent, so every failure path exits 0.
 
 set -u
 umask 077
 
 EVENTS_DIR="${AGENTOFFICE_EVENTS_DIR:-$HOME/Library/Application Support/AgentOffice/Events}"
+
+# Only known app names are recorded.
+case "${1:-claude}" in
+  codex) app="codex" ;;
+  *) app="claude" ;;
+esac
 
 command -v jq >/dev/null 2>&1 || exit 0
 
@@ -24,7 +31,12 @@ input="$(cat)" || exit 0
 timestamp="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 # Use the folder the session started in, so moving into a subfolder does not change the project.
-project_dir="${CLAUDE_PROJECT_DIR:-}"
+# Only Claude Code sets this for its own hooks. Codex started from inside a Claude Code session
+# inherits it, which would put the Codex session on the wrong floor.
+project_dir=""
+if [ "$app" = "claude" ]; then
+  project_dir="${CLAUDE_PROJECT_DIR:-}"
+fi
 if [ -z "$project_dir" ]; then
   project_dir="$(printf '%s' "$input" | jq -r '.cwd // empty' 2>/dev/null)" || project_dir=""
 fi
@@ -41,11 +53,12 @@ if [ -n "$project_dir" ] && [ -d "$project_dir" ]; then
 fi
 
 line="$(printf '%s' "$input" | jq -c --arg ts "$timestamp" --arg projectDir "$project_dir" \
-  --arg device "$project_device" --arg inode "$project_inode" '
+  --arg device "$project_device" --arg inode "$project_inode" --arg app "$app" '
   {
     ts: $ts,
     event: .hook_event_name,
     session: .session_id,
+    app: $app,
     project: ((($projectDir | select(. != "")) // .cwd // "") | rtrimstr("/") | split("/") | last),
     tool: .tool_name,
     agentId: .agent_id,

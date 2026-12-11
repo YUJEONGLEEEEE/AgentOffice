@@ -1,0 +1,17 @@
+{
+  "name": "agentoffice",
+  "version": "1.3.0",
+  "description": "Shows your Codex sessions in the AgentOffice Mac app, and lets you allow or deny permission questions from the app. The event log keeps only the event, app, session ID, tool name, subagent type, project folder name and time.",
+  "author": {
+    "name": "Yujeong Lee"
+  },
+  "homepage": "https://github.com/YUJEONGLEEEEE/AgentOffice",
+  "repository": "https://github.com/YUJEONGLEEEEE/AgentOffice",
+  "license": "MIT",
+  "keywords": [
+    "hooks",
+    "visualization",
+    "macos"
+  ],
+  "hooks": "./hooks/codex-hooks.json"
+}

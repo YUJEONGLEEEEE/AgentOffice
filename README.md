@@ -3,7 +3,7 @@
 [![App Store](https://img.shields.io/badge/App_Store-AgentOffice-0D96F6?logo=apple)](https://apps.apple.com/app/id6831552997)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**See your Claude Code sessions at work, as a pixel-art office on your Mac and iPhone.**
+**See your Claude Code and Codex sessions at work, as a pixel-art office on your Mac and iPhone.**
 
 Every coding session becomes an employee. Every tool call sends them to a room.
 When a session needs your approval, its employee raises a hand, so you can tell at a glance
@@ -13,7 +13,7 @@ who is working, who is waiting for you and who is done.
 |---|---|---|
 | ![The 2D floor plan](docs/images/floor-plan.png) | ![The building in cutaway](docs/images/building.png) | ![One floor in 3D](docs/images/floor-3d.png) |
 
-> AgentOffice is an independent project. It is not made by, affiliated with or endorsed by Anthropic.
+> AgentOffice is an independent project. It is not made by, affiliated with or endorsed by Anthropic or OpenAI.
 
 ## Features
 
@@ -42,10 +42,10 @@ who is working, who is waiting for you and who is done.
 ## How it works
 
 ```
-Claude Code ──hook──▶ JSON Lines files ──▶ Mac app ──CloudKit (summary only)──▶ iPhone app
+Claude Code / Codex ──hook──▶ JSON Lines files ──▶ Mac app ──CloudKit (summary only)──▶ iPhone app
 ```
 
-1. The AgentOffice [plugin](https://docs.claude.com/en/docs/claude-code/plugins) adds a [hook](https://docs.claude.com/en/docs/claude-code/hooks) to Claude Code. On each event it runs [`agentoffice-event.sh`](plugin/scripts/agentoffice-event.sh), which appends one line to a file for that session.
+1. The AgentOffice [plugin](https://docs.claude.com/en/docs/claude-code/plugins) adds a [hook](https://docs.claude.com/en/docs/claude-code/hooks) to Claude Code, and the same plugin adds one to Codex. On each event it runs [`agentoffice-event.sh`](plugin/scripts/agentoffice-event.sh), which appends one line to a file for that session.
 2. The Mac app reads that folder, works out where each session is and what it is doing, and draws the office.
 3. The Mac app uploads a summary of each employee to your **private** CloudKit database.
 4. The iPhone app reads that summary and draws the same office. It is view only.
@@ -54,7 +54,7 @@ Claude Code ──hook──▶ JSON Lines files ──▶ Mac app ──CloudKi
 
 AgentOffice is built to show *what kind of work* is happening, never the work itself.
 
-- The hook records only an allow-list of fields: event name, session ID, tool name, subagent type, the project **folder name** and the time.
+- The hook records only an allow-list of fields: event name, the app (Claude Code or Codex), session ID, tool name, subagent type, the project **folder name** and the time.
 - Prompts, tool inputs, command text, file contents and full paths are **never** recorded.
 - Permission questions are the one exception: while a question is open, it shows the command or file it is about, so you can decide safely. It is readable only by you and deleted as soon as it is answered. To reach the iPhone, the command is stored end-to-end encrypted in your private iCloud database, so not even Apple can read it; the notification itself names only the employee and the tool.
 - Event files stay on your Mac, readable only by you (`600`).
@@ -66,7 +66,7 @@ AgentOffice is built to show *what kind of work* is happening, never the work it
 ## Requirements
 
 - macOS 26 for the Mac app, iOS 26 for the iPhone app
-- [Claude Code](https://docs.claude.com/en/docs/claude-code/overview)
+- [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), [Codex](https://developers.openai.com/codex), or both
 - An iCloud account, signed in on both devices, to use the iPhone app
 
 ## Getting started
@@ -81,6 +81,12 @@ AgentOffice is built to show *what kind of work* is happening, never the work it
    /plugin install agentoffice@agentoffice
    ```
    Then run `/reload-plugins`, or start a new session. The events folder is created with the first event.
+
+   For Codex, run this in a terminal:
+   ```
+   codex plugin marketplace add YUJEONGLEEEEE/AgentOffice && codex plugin add agentoffice@agentoffice
+   ```
+   Then start Codex. When it asks you to review new hooks, choose to trust them; Codex runs hooks only after you trust them. You can also trust them later with `/hooks`.
 2. **Get the app.** [AgentOffice on the App Store](https://apps.apple.com/app/id6831552997). One free download gets you both the iPhone and the Mac app.
 3. **Choose the AgentOffice folder.** On first launch a setup guide walks you through it. Pick `~/Library/Application Support/AgentOffice`. You can open the guide again from **Help > AgentOffice Setup Guide**.
 
@@ -90,7 +96,7 @@ To update the plugin, run `/plugin` and open **Installed**. To remove it, run `c
 
 Swift 6, AppKit, UIKit, SpriteKit, RealityKit, SwiftUI, CloudKit and Swift Testing. Routes around furniture use A\* search on a walking grid.
 
-The app source code is private. This repository holds the Claude Code plugin, the privacy policy and this guide.
+The app source code is private. This repository holds the plugin for Claude Code and Codex, the privacy policy and this guide.
 
 ## Roadmap
 
@@ -101,7 +107,8 @@ The app source code is private. This repository holds the Claude Code plugin, th
 - [x] Answer permission questions from the Mac and the iPhone, with notifications
 - [x] iPhone app on the App Store
 - [x] Mac app on the App Store, in the same listing
-- [ ] Support for more coding agents, starting with Codex
+- [x] Codex support
+- [ ] Support for more coding agents
 
 ## License
 

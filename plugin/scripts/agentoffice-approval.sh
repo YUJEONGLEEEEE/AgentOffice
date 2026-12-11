@@ -2,13 +2,13 @@
 #
 # AgentOffice approval hook
 #
-# Claude Code runs this on PermissionRequest, just before it asks the user to allow a tool.
+# Claude Code and Codex run this on PermissionRequest, just before they ask the user to allow a tool.
 # The terminal question still shows at once. While it is open, the AgentOffice app can
 # answer it too: whichever answers first wins.
 #
 # 1. If the app is not open (no fresh .app-alive file), exit at once and change nothing.
 # 2. Write <id>.request.json with what the tool will do, so the user can decide.
-# 3. Wait for <id>.answer.json from the app, and pass its allow or deny to Claude Code.
+# 3. Wait for <id>.answer.json from the app, and pass its allow or deny back (both apps read the same answer format).
 # 4. Stop waiting when the question was answered in the terminal (a newer event for the
 #    same agent shows up in the session log), when the app closes, or after a time limit.
 #
@@ -28,6 +28,18 @@ case "$WAIT_SECONDS" in
   "" | *[!0-9]*) WAIT_SECONDS=300 ;;
 esac
 ALIVE_SECONDS=15
+
+# The first argument names the app that ran it ("claude" or "codex"); without it, Claude Code is assumed.
+case "${1:-claude}" in
+  codex) app="codex" ;;
+  *) app="claude" ;;
+esac
+
+# Claude Code shows its terminal question while this hook waits. Codex shows it only after the hook
+# ends, so a long wait would leave the terminal stuck. Codex waits a shorter time by default.
+if [ "$app" = "codex" ] && [ -z "${AGENTOFFICE_APPROVAL_WAIT:-}" ]; then
+  WAIT_SECONDS=120
+fi
 
 command -v jq >/dev/null 2>&1 || exit 0
 
@@ -67,7 +79,12 @@ cleanup() { rm -f "$request" "$request.tmp" "$answer"; }
 trap cleanup EXIT
 trap 'exit 0' TERM INT HUP
 
-project_dir="${CLAUDE_PROJECT_DIR:-}"
+# Only Claude Code sets this for its own hooks. Codex started from inside a Claude Code session
+# inherits it, which would put the Codex session on the wrong floor.
+project_dir=""
+if [ "$app" = "claude" ]; then
+  project_dir="${CLAUDE_PROJECT_DIR:-}"
+fi
 if [ -z "$project_dir" ]; then
   project_dir="$(printf '%s' "$input" | jq -r '.cwd // empty' 2>/dev/null)"
 fi
@@ -75,17 +92,29 @@ fi
 # What the tool will do, in one line the user can read. Paths under home start with ~.
 printf '%s' "$input" | jq -c \
   --arg id "$id" --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-  --arg project "$(basename "${project_dir:-/}")" --arg home "$HOME" '
+  --arg project "$(basename "${project_dir:-/}")" --arg home "$HOME" --arg app "$app" '
   def tidy: if startswith($home) then "~" + .[($home | length):] else . end;
   (.tool_input // {}) as $in
+  | (($in.command // $in.input) | if type == "string" then .
+      elif type == "array" then map(tostring) | join("\n") else null end) as $patch
   | {
       id: $id,
       session: .session_id,
+      app: $app,
       agentId: .agent_id,
       project: $project,
       tool: .tool_name,
       summary: ((
-        if $in.command then $in.command
+        # A Codex patch holds the whole edit; the files it touches are what the user needs to see.
+        # The patch may come as text or as a list, under "command" or "input".
+        # If no file line is found, show its first line rather than nothing.
+        if .tool_name == "apply_patch" and $patch != null then
+          [$patch | splits("\r?\n")] as $lines
+          | ([$lines[] | capture("^\\*\\*\\* (?<verb>Add|Update|Delete) File: (?<path>.+)$")?
+              | "\(.verb) \(.path | tidy)"] | join(", ")) as $files
+          | if $files != "" then $files
+            else (first($lines[] | select(. != "" and . != "*** Begin Patch")) // "") end
+        elif $in.command then $in.command
         elif $in.file_path then ($in.file_path | tidy)
         elif $in.notebook_path then ($in.notebook_path | tidy)
         elif $in.url then $in.url
@@ -128,6 +157,7 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
       deny)
         printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"deny","message":"Denied in AgentOffice."}}}'
         ;;
+      # "terminal" and anything else: no output, so the question is asked in the terminal as usual.
     esac
     exit 0
   fi

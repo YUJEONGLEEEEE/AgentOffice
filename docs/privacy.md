@@ -5,25 +5,25 @@ permalink: /privacy
 
 # AgentOffice Privacy Policy
 
-*Effective November 17, 2026* · [한국어](privacy-ko)
+*Effective December 11, 2026* · [한국어](privacy-ko)
 
-AgentOffice shows your Claude Code sessions as a pixel-art office on your Mac and iPhone. It is built to show *what kind of work* is happening, never the work itself.
+AgentOffice shows your Claude Code and Codex sessions as a pixel-art office on your Mac and iPhone. It is built to show *what kind of work* is happening, never the work itself.
 
 **In short:** the developer runs no servers and collects nothing. Your data stays on your devices and in your own private iCloud database. There are no analytics, ads or tracking, and nothing is shared with third parties.
 
 ## What is recorded on your Mac
 
-The AgentOffice plugin for Claude Code writes a small log for each session in `~/Library/Application Support/AgentOffice/Events`, readable only by your macOS account. Each line holds only:
+The AgentOffice plugin for Claude Code and Codex writes a small log for each session in `~/Library/Application Support/AgentOffice/Events`, readable only by your macOS account. Each line holds only:
 
 - the time and the kind of event (for example, a tool started or a session ended)
-- the session ID, and the ID and type of a subagent, such as "ios-developer"
+- the app the session runs in (Claude Code or Codex), the session ID, and the ID and type of a subagent, such as "ios-developer"
 - the tool name, such as "Bash" or "Read"
 - the project **folder name** (not its full path), and a number that identifies that folder on your Mac, so a renamed folder keeps its floor
 - the kind of notification, and why a session started or ended
 
 Prompts, tool inputs, commands, file contents and full paths are **never** recorded.
 
-**Permission questions are the one exception.** When Claude Code asks for permission to use a tool while the Mac app is open, the plugin writes the question to `~/Library/Application Support/AgentOffice/Approvals`, including a one-line summary of the command or file it is about, so you can decide safely. The file is readable only by your macOS account and is deleted as soon as the question is answered, here, on your iPhone or in the terminal.
+**Permission questions are the one exception.** When Claude Code or Codex asks for permission to use a tool while the Mac app is open, the plugin writes the question to `~/Library/Application Support/AgentOffice/Approvals`, including a one-line summary of the command or file it is about, so you can decide safely. The file is readable only by your macOS account and is deleted as soon as the question is answered, here, on your iPhone or in the terminal.
 
 ## What goes to iCloud
 
@@ -47,7 +47,7 @@ If you choose to share crash reports or analytics with app developers in your de
 
 ## Deleting your data
 
-- **On your Mac:** delete the folder `~/Library/Application Support/AgentOffice`. To stop recording, uninstall the plugin in Claude Code.
+- **On your Mac:** delete the folder `~/Library/Application Support/AgentOffice`. To stop recording, uninstall the plugin in Claude Code and in Codex.
 - **In iCloud:** open the iPhone Settings app, tap your name, then **iCloud**, and manage the storage for AgentOffice. Data in iCloud is also replaced as the office changes.
 
 ## Changes

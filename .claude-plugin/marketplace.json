@@ -4,7 +4,7 @@
     "name": "Yujeong Lee"
   },
   "metadata": {
-    "description": "Plugins for AgentOffice, a pixel office for your Claude Code sessions."
+    "description": "Plugins for AgentOffice, a pixel office for your Claude Code and Codex sessions."
   },
   "plugins": [
     {
