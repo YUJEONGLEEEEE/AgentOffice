@@ -6,25 +6,25 @@ lang: ko
 
 # AgentOffice 개인정보 처리방침
 
-*시행일: 2026년 11월 17일* · [English](privacy)
+*시행일: 2026년 12월 11일* · [English](privacy)
 
-AgentOffice는 Claude Code 작업을 Mac과 iPhone에서 픽셀 아트 사무실로 보여 주는 앱입니다. 어떤 *종류의* 일을 하고 있는지만 보여 주고, 작업 내용 자체는 보여 주지 않도록 만들었습니다.
+AgentOffice는 Claude Code와 Codex 작업을 Mac과 iPhone에서 픽셀 아트 사무실로 보여 주는 앱입니다. 어떤 *종류의* 일을 하고 있는지만 보여 주고, 작업 내용 자체는 보여 주지 않도록 만들었습니다.
 
 **요약:** 개발자는 서버를 운영하지 않으며 어떤 정보도 수집하지 않습니다. 데이터는 사용자의 기기와 사용자 본인의 비공개 iCloud 데이터베이스에만 있습니다. 분석 도구, 광고, 추적이 없고 제3자와 공유하지 않습니다.
 
 ## Mac에 기록되는 정보
 
-Claude Code용 AgentOffice 플러그인은 세션마다 작은 기록을 `~/Library/Application Support/AgentOffice/Events`에 남기며, 이 파일은 사용자의 macOS 계정만 읽을 수 있습니다. 한 줄에는 다음만 들어갑니다.
+Claude Code와 Codex용 AgentOffice 플러그인은 세션마다 작은 기록을 `~/Library/Application Support/AgentOffice/Events`에 남기며, 이 파일은 사용자의 macOS 계정만 읽을 수 있습니다. 한 줄에는 다음만 들어갑니다.
 
 - 시각과 일어난 일의 종류 (예: 도구 사용 시작, 세션 종료)
-- 세션 ID, 팀원(서브에이전트)의 ID와 종류 (예: "ios-developer")
+- 세션이 실행되는 앱(Claude Code 또는 Codex), 세션 ID, 팀원(서브에이전트)의 ID와 종류 (예: "ios-developer")
 - 도구 이름 (예: "Bash", "Read")
 - 프로젝트 **폴더 이름**(전체 경로가 아님)과, 폴더 이름이 바뀌어도 같은 층을 유지하기 위해 Mac에서 그 폴더를 구별하는 번호
 - 알림의 종류, 세션이 시작되거나 끝난 이유
 
 프롬프트, 도구 입력값, 명령어, 파일 내용, 전체 경로는 **절대** 기록하지 않습니다.
 
-**허락 요청만 예외입니다.** Mac 앱이 열려 있을 때 Claude Code가 도구 사용 허락을 물으면, 플러그인은 안전하게 판단할 수 있도록 실행할 명령어나 파일을 한 줄로 요약해 `~/Library/Application Support/AgentOffice/Approvals`에 질문을 저장합니다. 이 파일은 사용자의 macOS 계정만 읽을 수 있으며, Mac, iPhone, 터미널 중 어디에서든 답하면 바로 삭제됩니다.
+**허락 요청만 예외입니다.** Mac 앱이 열려 있을 때 Claude Code나 Codex가 도구 사용 허락을 물으면, 플러그인은 안전하게 판단할 수 있도록 실행할 명령어나 파일을 한 줄로 요약해 `~/Library/Application Support/AgentOffice/Approvals`에 질문을 저장합니다. 이 파일은 사용자의 macOS 계정만 읽을 수 있으며, Mac, iPhone, 터미널 중 어디에서든 답하면 바로 삭제됩니다.
 
 ## iCloud로 가는 정보
 
@@ -48,7 +48,7 @@ iPhone에서 사무실을 보여 주기 위해 Mac 앱은 **사용자의 비공�
 
 ## 데이터 삭제
 
-- **Mac:** `~/Library/Application Support/AgentOffice` 폴더를 삭제합니다. 기록을 멈추려면 Claude Code에서 플러그인을 제거합니다.
+- **Mac:** `~/Library/Application Support/AgentOffice` 폴더를 삭제합니다. 기록을 멈추려면 Claude Code와 Codex에서 플러그인을 제거합니다.
 - **iCloud:** iPhone의 설정 앱에서 이름을 누르고 **iCloud**로 들어가 AgentOffice의 저장 공간을 관리합니다. iCloud의 데이터는 사무실 상태가 바뀔 때마다 새 내용으로 바뀝니다.
 
 ## 변경
